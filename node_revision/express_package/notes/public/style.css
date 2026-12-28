@@ -1,3 +1,17 @@
-h1{
-  color: red;
+textarea{
+  resize: none;
+  display: inline-block;
+ margin-top: 20px;
+ width: 600px;
+}
+input{
+    display:block;
+    width: 600px;
+    
+}
+.btn{
+  width: 150px;
+  background-color: blue;
+  color:white;
+  margin-top: 15px;
 }
