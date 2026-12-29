@@ -4,11 +4,13 @@ const fs=require('fs')
 const app=express()
 
 app.set('view engine','ejs')
-app.use(express.static(path.join(__dirname,"public")))
-app.use(express.json())
+
 
 
 const PORT=3000
+app.use(express.static(path.join(__dirname,"public")))
+app.use(express.json())
+app.use(express.urlencoded({extended:true}))
 
 
 app.get('/',(req,res)=>{
@@ -18,7 +20,10 @@ app.get('/',(req,res)=>{
   
 })
 app.post("/create",(req,res)=>{
-  console.log(req.body);
+  fs.writeFile(`./files/${req.body.title.split(" ").join("")}.txt`,req.body.description,(err)=>{
+  res.redirect("/")
+  })
+
 })
 
 
