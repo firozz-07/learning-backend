@@ -19,8 +19,11 @@
       <%if(files.length>0){%>
         <% files.forEach((val)=>{%>
  <div class="info">
-        <%=val%>
-        <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Sint consequatur praesentium provident blanditiis debitis fugit illo quas beatae dolorum, dignissimos cumque ducimus maiores nemo ad accusamus rerum odit eligendi modi.</p>
+        <h1><%=val%></h1>
+        <a href="/file/<%=val%>">Read more</a>
+      <form action="/delete/<%=val%>" method="post">
+        <button type="submit">delete note</button>
+      </form>
       </div>
       <%})%>
      <% } else{%>
