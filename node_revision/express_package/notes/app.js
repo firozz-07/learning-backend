@@ -27,6 +27,7 @@ fs.unlink(`./files/${req.params.noteName}`,(err)=>{
 })
 
 app.post("/create", (req, res) => {
+  if((req.body.title.length>0)){
   fs.writeFile(
     `./files/${req.body.title.split(" ").join("")}.txt`,
     req.body.description,
@@ -34,6 +35,9 @@ app.post("/create", (req, res) => {
       res.redirect("/");
     },
   );
+}else{
+  res.redirect("/error");
+}
 });
 app.get('/edit/:filename',(req,res)=>{
   res.render('edit',{filename:req.params.filename})
@@ -43,6 +47,9 @@ app.post('/edit',(req,res)=>{
  res.redirect('/')
   })
  
+})
+app.get('/error',(req,res)=>{
+  res.render('error')
 })
 
 app.listen(3000, (req, res) => {
